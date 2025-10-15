@@ -1,0 +1,7 @@
+DNS для daeshmot.ru (Vercel):
+A     daeshmot.ru      76.76.21.21
+CNAME www              cname.vercel-dns.com.
+
+(Альтернатива Netlify)
+CNAME  www            your-site.netlify.app.
+ALIAS  daeshmot.ru    your-site.netlify.app.  (или A: 75.2.60.5 и 99.83.190.102)

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ДАЁШЬМОТ — Заказ мотоциклов из Японии «в пути» по честной цене</title>
+  <meta name="description" content="Подбираем и привозим мотоциклы из Японии. Выгоднее, пока байк в пути: цена ниже рынка. Аукционные листы, проверка, прозрачная логистика. Оставьте заявку — подберём идеальный байк.">
+  <meta property="og:title" content="ДАЁШЬМОТ — Мотоциклы из Японии, выгодно пока в пути">
+  <meta property="og:description" content="Легенды BMW, Kawasaki, Yamaha и др. Покупай, пока мотоцикл в пути — цена ниже. Аукцион GBA/USS, ауклисты, доставка, растаможка.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://daeshmot.ru/">
+  <meta property="og:image" content="/og-cover.png">
+  <meta name="theme-color" content="#0b0f13">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root{
+      --bg:#0b0f13; --card:#12161b; --muted:#8792a2; --pri:#00e5a8; --acc:#6cf;
+      --text:#e9eef5; --ok:#3ddc97; --warn:#ffd166; --err:#ff6b6b;
+      --radius:14px; --radiusSm:10px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:linear-gradient(180deg,#0b0f13 0%,#10161c 100%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--pri);text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(11,15,19,.55);z-index:5;border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:36px;height:36px;border-radius:10px;background:conic-gradient(from 210deg at 50% 50%,#00e5a8, #0b0f13,#6cf);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+    .brand b{letter-spacing:.3px}
+    .cta{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{border:1px solid rgba(255,255,255,.1);padding:12px 18px;border-radius:12px;color:var(--text);background:transparent;cursor:pointer}
+    .btn--pri{background:linear-gradient(160deg,#00e5a8,#16a085);border-color:transparent;color:#06110e;font-weight:700}
+    .btn--ghost{background:transparent}
+    .btn:hover{transform:translateY(-1px)}
+    .hero{padding:64px 0 28px}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    h1{font-size:42px;line-height:1.1;margin:0 0 14px}
+    .lead{color:#c7cfda;font-size:18px;margin:0 0 18px}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(0,229,168,.1);border:1px solid rgba(0,229,168,.25);color:#bff5e7;font-weight:600}
+    .heroCard{background:radial-gradient(1200px 500px at 70% -10%,rgba(0,229,168,.18),transparent),var(--card);border:1px solid rgba(255,255,255,.06);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .grid{display:grid;gap:14px}
+    .grid--3{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:18px;border-radius:var(--radiusSm)}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted)}
+    section{padding:36px 0}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .kpi{background:linear-gradient(180deg,#111820,#0e1319);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px;text-align:center}
+    .kpi b{font-size:22px}
+    .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .step{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px}
+    .step span{display:inline-block;background:#1a2027;color:#b4c1d1;border:1px solid rgba(255,255,255,.06);border-radius:999px;padding:4px 10px;margin-bottom:8px}
+    .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .case{background:linear-gradient(180deg,#12171d,#0f141a);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:16px}
+    .case h4{margin:2px 0 6px}
+    .case small{color:#9aa6b2}
+    .faq details{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px}
+    .faq details+details{margin-top:10px}
+    .form{background:linear-gradient(180deg,#10161c,#0c1218);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:14px;color:#c8d2df;margin-bottom:6px}
+    input,select,textarea{width:100%;background:#0f141a;color:var(--text);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px}
+    textarea{min-height:110px;resize:vertical}
+    .muted{color:#9aa6b2;font-size:14px}
+    footer{padding:26px 0;color:#9aa6b2;border-top:1px solid rgba(255,255,255,.06)}
+    .brands{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#c7cfda}
+    @media (max-width:980px){
+      .hero .wrap{grid-template-columns:1fr}
+      .grid--3{grid-template-columns:1fr 1fr}
+      .kpis{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .cases{grid-template-columns:1fr}
+    }
+    @media (max-width:620px){
+      h1{font-size:30px}
+      .grid--3{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <b>ДАЁШЬМОТ</b><br><small style="color:#9aa6b2">Мотоциклы из Японии</small>
+      </div>
+    </div>
+    <div class="cta">
+      <a href="#catalog" class="btn btn--ghost">Каталог «в пути»</a>
+      <a href="#request" class="btn btn--pri">Оставить заявку</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="badge">🔥 Пока в пути — цена ниже</div>
+      <h1>Закажи байк из Японии. <br>Премиум-подбор «как BMW» — без переплат.</h1>
+      <p class="lead">Мы подбираем мотоциклы с аукционов Японии, подтверждаем состояние ауклистом и доставляем. <b>Самые умные покупают, пока мотоцикл в пути</b> — тогда цена заметно ниже, чем «в наличии».</p>
+      <div class="cta">
+        <a href="#request" class="btn btn--pri">Подобрать мне байк</a>
+        <a href="#how" class="btn">Как это работает</a>
+      </div>
+      <div style="margin-top:16px" class="brands">
+        <span class="chip">BMW</span><span class="chip">Kawasaki</span><span class="chip">Yamaha</span><span class="chip">Honda</span><span class="chip">Suzuki</span>
+      </div>
+    </div>
+    <div class="heroCard grid grid--3">
+      <div class="card"><h3>Аукционный лист</h3><p>Фото/оценка с USS/GBA. Прозрачность сделки.</p></div>
+      <div class="card"><h3>Цена «в пути»</h3><p>Экономия до 50–150 тыс. ₽ против «в наличии».</p></div>
+      <div class="card"><h3>Премиум-стиль</h3><p>Фото и подача «как BMW» — продаётся быстрее.</p></div>
+      <div class="card"><h3>Гарантии</h3><p>Договор, этапные платежи, официальная растаможка.</p></div>
+      <div class="card"><h3>Логистика</h3><p>Япония → РФ: контроль на каждом этапе.</p></div>
+      <div class="card"><h3>Под ключ</h3><p>Подбор, доставка, постановка на учёт.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><b>8–10 дней</b><div class="muted">средний подбор</div></div>
+      <div class="kpi"><b>100%</b><div class="muted">ауклист в сделке</div></div>
+      <div class="kpi"><b>50–150 тыс.</b><div class="muted">экономия «в пути»</div></div>
+      <div class="kpi"><b>24/7</b><div class="muted">сопровождение</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Как это работает</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><b>Бриф 3 минуты</b><div class="muted">Модель, бюджет, сроки, пожелания.</div></div>
+      <div class="step"><span>2</span><b>Подбор на аукционах</b><div class="muted">USS/GBA/JBA. Только «живые» лоты.</div></div>
+      <div class="step"><span>3</span><b>Проверка и ставка</b><div class="muted">Ауклист, фото, расчёт цены «в пути».</div></div>
+      <div class="step"><span>4</span><b>Доставка и таможня</b><div class="muted">Прозрачная логистика с фото-отчётами.</div></div>
+      <div class="step"><span>5</span><b>Выдача и документы</b><div class="muted">ПТС, договор, помощь с постановкой на учёт.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2>Кейсы: почему «в пути» выгодно</h2>
+    <div class="cases">
+      <div class="case">
+        <h4>BMW R1200GS 2011 — оплачен в пути</h4>
+        <small>Клиент Роман. Сэкономил на «в пути» против цены «в наличии».</small>
+        <p class="muted">Аукцион, чистая история, выдача сразу по прибытии.</p>
+      </div>
+      <div class="case">
+        <h4>Yamaha MT-07 2022 — бронь и аванс</h4>
+        <small>Клиент успел до прибытия — финализация при разгрузке.</small>
+        <p class="muted">Итог: цена ниже рынка, байк «как новый».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Гарантии и прозрачность</h2>
+    <div class="grid grid--3">
+      <div class="card"><h3>Договор и этапные платежи</h3><p>Оплата частями: ставка, логистика, выдача.</p></div>
+      <div class="card"><h3>Аукционный лист</h3><p>Оценка, повреждения, пробег — официально.</p></div>
+      <div class="card"><h3>Фото-контроль</h3><p>Фото на каждой точке маршрута: Япония → РФ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap">
+    <h2>Оставить заявку на подбор</h2>
+    <form class="form" id="leadForm">
+      <div class="row">
+        <div>
+          <label>Ваше имя</label>
+          <input name="name" placeholder="Как к вам обращаться?" required>
+        </div>
+        <div>
+          <label>Телефон / WhatsApp</label>
+          <input name="phone" placeholder="+7 9ХХ ХХХ-XX-XX" required>
+        </div>
+        <div>
+          <label>Модель (если знаете)</label>
+          <input name="model" placeholder="Напр.: BMW R1200RT / Z1000SX">
+        </div>
+        <div>
+          <label>Бюджет</label>
+          <select name="budget">
+            <option value="">Выберите…</option>
+            <option>до 800 тыс.</option>
+            <option>800–1.2 млн</option>
+            <option>1.2–1.8 млн</option>
+            <option>1.8+ млн</option>
+          </select>
+        </div>
+      </div>
+      <label>Комментарий</label>
+      <textarea name="comment" placeholder="Расскажите о задачах: стиль, пробег, цвет, кофры и т.д."></textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin:12px 0">
+        <input id="agree" type="checkbox" required>
+        <label for="agree" class="muted">Согласен(на) с обработкой персональных данных</label>
+      </div>
+      <div class="cta">
+        <button class="btn btn--pri" type="submit">Получить подбор</button>
+        <a class="btn" href="https://wa.me/79990000000" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+      <div id="msg" class="muted" style="margin-top:10px"></div>
+    </form>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <details>
+      <summary><b>Почему «в пути» дешевле?</b></summary>
+      <p class="muted">Потому что вы выкупаете байк ещё до расходов склада/витрины в РФ. Мы сразу честно считаем финал «под ключ», но без наценки за «наличие».</p>
+    </details>
+    <details>
+      <summary><b>Что с рисками?</b></summary>
+      <p class="muted">Есть ауклист, фото с площадки, видео-осмотры и договор. Платёж разбит на этапы; если лот не устраивает — ставку не делаем.</p>
+    </details>
+    <details>
+      <summary><b>Сколько едет?</b></summary>
+      <p class="muted">В среднем 4–8 недель в зависимости от расписания судов и таможни. По треку видно весь путь.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="muted">© ДАЁШЬМОТ, 2025 • <a href="#request">Заявка</a></div>
+  </div>
+</footer>
+
+<script>
+  const endpoint = "https://formspree.io/f/DAESHMOТ_PLACEHOLDER"; // ЗАМЕНИТЕ на ваш Formspree endpoint или свой webhook
+
+  document.getElementById('leadForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const form = e.target;
+    const msg = document.getElementById('msg');
+    const data = Object.fromEntries(new FormData(form).entries());
+    try{
+      await fetch(endpoint, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify(data)
+      });
+      msg.textContent = "Спасибо! Заявка отправлена. Свяжемся в ближайшее время.";
+      form.reset();
+      document.getElementById('agree').checked = false;
+    }catch(err){
+      msg.textContent = "Не удалось отправить. Напишите нам в WhatsApp/Telegram.";
+    }
+  });
+</script>
+
+<!-- schema.org -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"AutoDealer",
+  "name":"ДАЁШЬМОТ",
+  "description":"Подбор и доставка мотоциклов из Японии. Выгодно, пока мотоцикл в пути.",
+  "url":"https://daeshmot.ru",
+  "telephone":"+7-999-000-00-00",
+  "areaServed":"RU",
+  "sameAs":["https://t.me/username","https://wa.me/79990000000"]
+}
+</script>
+</body>
+</html>

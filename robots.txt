@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daeshmot.ru/sitemap.xml
